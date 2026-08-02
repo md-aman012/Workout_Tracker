@@ -14,20 +14,31 @@ interface Props {
   editExercise?: PlanExercise | null
 }
 
-const defaultForm = {
+interface FormState {
+  name: string
+  category: string
+  target_sets: number | string
+  target_reps: string
+  target_weight: number | string
+  unit: 'kg' | 'lb'
+  notes: string
+  rest_seconds: number | string
+}
+
+const defaultForm: FormState = {
   name: '',
   category: '',
   target_sets: 3,
   target_reps: '8',
-  target_weight: 0,
-  unit: 'kg' as 'kg' | 'lb',
+  target_weight: '',
+  unit: 'kg',
   notes: '',
   rest_seconds: 90,
 }
 
 export default function AddExerciseModal({ open, onClose, onSaved, dayOfWeek, editExercise }: Props) {
   const supabase = createClient()
-  const [form, setForm] = useState(defaultForm)
+  const [form, setForm] = useState<FormState>(defaultForm)
   const [loading, setLoading] = useState(false)
   const isEdit = !!editExercise
 
@@ -38,7 +49,7 @@ export default function AddExerciseModal({ open, onClose, onSaved, dayOfWeek, ed
         category: editExercise.category ?? '',
         target_sets: editExercise.target_sets,
         target_reps: editExercise.target_reps,
-        target_weight: editExercise.target_weight,
+        target_weight: editExercise.target_weight === 0 ? '' : editExercise.target_weight,
         unit: editExercise.unit,
         notes: editExercise.notes ?? '',
         rest_seconds: editExercise.rest_seconds ?? 90,
@@ -57,12 +68,12 @@ export default function AddExerciseModal({ open, onClose, onSaved, dayOfWeek, ed
     const payload = {
       name: form.name.trim(),
       category: form.category || null,
-      target_sets: form.target_sets,
+      target_sets: Number(form.target_sets) || 1,
       target_reps: form.target_reps.trim(),
-      target_weight: form.target_weight,
+      target_weight: form.target_weight === '' ? 0 : Number(form.target_weight),
       unit: form.unit,
       notes: form.notes.trim() || null,
-      rest_seconds: form.rest_seconds || null,
+      rest_seconds: form.rest_seconds === '' ? null : Number(form.rest_seconds),
     }
 
     let error
@@ -191,7 +202,8 @@ export default function AddExerciseModal({ open, onClose, onSaved, dayOfWeek, ed
                 style={{ textAlign: 'center' }}
                 min={1} max={20}
                 value={form.target_sets}
-                onChange={e => setForm(f => ({ ...f, target_sets: Number(e.target.value) }))}
+                onFocus={e => e.target.select()}
+                onChange={e => setForm(f => ({ ...f, target_sets: e.target.value }))}
                 required
               />
             </div>
@@ -205,6 +217,7 @@ export default function AddExerciseModal({ open, onClose, onSaved, dayOfWeek, ed
                 style={{ textAlign: 'center' }}
                 placeholder="8-10"
                 value={form.target_reps}
+                onFocus={e => e.target.select()}
                 onChange={e => setForm(f => ({ ...f, target_reps: e.target.value }))}
                 required
               />
@@ -219,8 +232,10 @@ export default function AddExerciseModal({ open, onClose, onSaved, dayOfWeek, ed
                 className="input"
                 style={{ textAlign: 'center' }}
                 min={0} step={0.5}
+                placeholder="0"
                 value={form.target_weight}
-                onChange={e => setForm(f => ({ ...f, target_weight: Number(e.target.value) }))}
+                onFocus={e => e.target.select()}
+                onChange={e => setForm(f => ({ ...f, target_weight: e.target.value }))}
               />
             </div>
           </div>
@@ -252,8 +267,10 @@ export default function AddExerciseModal({ open, onClose, onSaved, dayOfWeek, ed
                 className="input"
                 style={{ textAlign: 'center' }}
                 min={0} step={15} max={600}
+                placeholder="90"
                 value={form.rest_seconds}
-                onChange={e => setForm(f => ({ ...f, rest_seconds: Number(e.target.value) }))}
+                onFocus={e => e.target.select()}
+                onChange={e => setForm(f => ({ ...f, rest_seconds: e.target.value }))}
               />
             </div>
           </div>
