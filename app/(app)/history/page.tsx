@@ -127,7 +127,7 @@ export default function HistoryPage() {
   })
 
   return (
-    <div style={{ maxWidth: 680, margin: '0 auto', padding: '24px 16px 40px' }}>
+    <div style={{ maxWidth: 680, width: '100%', overflowX: 'hidden', margin: '0 auto', padding: '24px 16px 40px' }}>
       {/* Title */}
       <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 24 }}>
         <div style={{

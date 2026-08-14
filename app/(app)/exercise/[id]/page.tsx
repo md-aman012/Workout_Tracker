@@ -137,7 +137,7 @@ export default function ExerciseDetailPage({ params }: PageProps) {
 
   if (loading) {
     return (
-      <div style={{ maxWidth: 680, margin: '0 auto', padding: '24px 16px' }}>
+      <div style={{ maxWidth: 680, width: '100%', overflowX: 'hidden', margin: '0 auto', padding: '24px 16px' }}>
         <div className="shimmer" style={{ height: 40, width: 120, borderRadius: 8, marginBottom: 20 }} />
         <div className="shimmer" style={{ height: 180, borderRadius: 'var(--radius-lg)', marginBottom: 20 }} />
         <div className="shimmer" style={{ height: 280, borderRadius: 'var(--radius-lg)' }} />
@@ -147,7 +147,7 @@ export default function ExerciseDetailPage({ params }: PageProps) {
 
   if (!exercise) {
     return (
-      <div style={{ maxWidth: 680, margin: '0 auto', padding: '40px 16px', textAlign: 'center' }}>
+      <div style={{ maxWidth: 680, width: '100%', overflowX: 'hidden', margin: '0 auto', padding: '40px 16px', textAlign: 'center' }}>
         <p style={{ color: 'var(--text-muted)' }}>Exercise not found.</p>
         <button onClick={() => router.back()} className="btn btn-ghost" style={{ marginTop: 16 }}>
           Go Back
@@ -157,7 +157,7 @@ export default function ExerciseDetailPage({ params }: PageProps) {
   }
 
   return (
-    <div style={{ maxWidth: 680, margin: '0 auto', padding: '24px 16px 40px' }}>
+    <div style={{ maxWidth: 680, width: '100%', overflowX: 'hidden', margin: '0 auto', padding: '24px 16px 40px' }}>
       {/* Back button */}
       <button
         onClick={() => router.back()}
