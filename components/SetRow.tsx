@@ -32,10 +32,11 @@ function Stepper({
         </button>
         <input
           type="number"
-          value={value}
-          onChange={e => onChange(Number(e.target.value))}
+          value={value === 0 ? '' : value}
+          onChange={e => onChange(e.target.value === '' ? 0 : Number(e.target.value))}
           min={min}
           step={step}
+          placeholder="0"
           aria-label={label}
         />
         <button
@@ -134,8 +135,8 @@ export default function SetRow({ set, setNumber, previousSet, onUpdated }: Props
         onBlur={handleBlur}
         disabled={saving}
         style={{
-          width: 44, height: 44,
-          borderRadius: 12,
+          width: 38, height: 38,
+          borderRadius: 10,
           border: `2px solid ${completed ? 'var(--success)' : 'var(--border-2)'}`,
           background: completed ? 'var(--success)' : 'transparent',
           display: 'flex', alignItems: 'center', justifyContent: 'center',

@@ -240,8 +240,8 @@ input[type="number"] { -moz-appearance: textfield; }
   overflow: hidden;
 }
 .stepper button {
-  width: 40px;
-  height: 44px;
+  width: 32px;
+  height: 38px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -258,7 +258,7 @@ input[type="number"] { -moz-appearance: textfield; }
   color: var(--text-primary);
 }
 .stepper input {
-  width: 56px;
+  width: 48px;
   text-align: center;
   background: transparent;
   border: none;
@@ -267,8 +267,8 @@ input[type="number"] { -moz-appearance: textfield; }
   color: var(--text-primary);
   font-size: 15px;
   font-weight: 600;
-  padding: 0 6px;
-  height: 44px;
+  padding: 0 4px;
+  height: 38px;
   font-family: inherit;
 }
 .stepper input:focus { outline: none; }
