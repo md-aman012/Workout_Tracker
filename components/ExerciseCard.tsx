@@ -145,10 +145,12 @@ export default function ExerciseCard({
         style={{
           display: 'flex',
           alignItems: 'center',
-          gap: 12,
-          padding: '14px 16px',
+          gap: 8,
+          padding: '14px 12px 14px 16px',
           cursor: 'pointer',
           userSelect: 'none',
+          width: '100%',
+          minWidth: 0,
         }}
         onClick={handleExpand}
       >
@@ -196,7 +198,7 @@ export default function ExerciseCard({
         </div>
 
         {/* Progress ring + menu */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexShrink: 0 }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 4, flexShrink: 0 }}>
           {loggedSets.length > 0 && (
             <div style={{ position: 'relative', width: 36, height: 36 }}>
               <svg width={36} height={36} style={{ transform: 'rotate(-90deg)' }}>

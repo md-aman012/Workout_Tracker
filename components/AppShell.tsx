@@ -25,7 +25,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
   }
 
   return (
-    <div style={{ display: 'flex', minHeight: '100vh', background: 'var(--bg)' }}>
+    <div style={{ display: 'flex', minHeight: '100vh', background: 'var(--bg)', overflowX: 'hidden', maxWidth: '100vw' }}>
       {/* Desktop Sidebar */}
       <aside style={{
         width: 240,
@@ -128,6 +128,10 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
       {/* Main content */}
       <main style={{
         flex: 1,
+        minWidth: 0,
+        width: '100%',
+        maxWidth: '100vw',
+        overflowX: 'hidden',
         marginLeft: 0,
         paddingBottom: 80, // bottom nav space on mobile
         minHeight: '100vh',
@@ -136,7 +140,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
       >
         <style>{`
           @media (min-width: 641px) {
-            .desktop-main { margin-left: 240px; padding-bottom: 0 !important; }
+            .desktop-main { margin-left: 240px; max-width: calc(100vw - 240px); padding-bottom: 0 !important; }
           }
         `}</style>
         {children}

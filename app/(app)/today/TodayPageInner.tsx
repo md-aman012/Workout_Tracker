@@ -198,7 +198,7 @@ export default function TodayPageInner() {
   const isToday = activeDay === today
 
   return (
-    <div style={{ maxWidth: 680, width: '100%', margin: '0 auto', paddingBottom: 32, overflowX: 'hidden' }}>
+    <div style={{ maxWidth: 680, width: '100%', margin: '0 auto', paddingBottom: 32 }}>
       {/* Sticky header */}
       <div style={{
         padding: '16px 20px 0',
