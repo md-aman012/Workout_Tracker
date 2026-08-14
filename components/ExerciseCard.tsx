@@ -57,16 +57,27 @@ export default function ExerciseCard({
       const today = new Date()
       const dateStr = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`
 
-      const { data: newSession, error: sErr } = await supabase
+      let { data: newSession, error: sErr } = await supabase
         .from('workout_sessions')
-        .upsert({
-          user_id: user.id,
-          session_date: dateStr,
-          day_of_week: exercise.day_of_week,
-          status: 'in_progress',
-        }, { onConflict: 'user_id,session_date' })
         .select()
-        .single()
+        .eq('user_id', user.id)
+        .eq('session_date', dateStr)
+        .maybeSingle()
+
+      if (!newSession && !sErr) {
+        const { data: inserted, error: iErr } = await supabase
+          .from('workout_sessions')
+          .insert({
+            user_id: user.id,
+            session_date: dateStr,
+            day_of_week: exercise.day_of_week,
+            status: 'in_progress',
+          })
+          .select()
+          .single()
+        newSession = inserted
+        sErr = iErr
+      }
 
       if (sErr) { toast.error('Failed to start session'); setInitializingSession(false); return null }
       sessionId = newSession.id
@@ -125,7 +136,6 @@ export default function ExerciseCard({
         background: 'var(--surface)',
         border: `1px solid ${isCompleted ? 'rgba(34,197,94,0.3)' : 'var(--border)'}`,
         borderRadius: 'var(--radius-lg)',
-        overflow: 'hidden',
         transition: 'border-color 0.3s',
         animation: 'fadeIn 0.3s ease',
       }}
