@@ -47,8 +47,8 @@ export default function TodayPageInner() {
     return `${mon.getFullYear()}-${String(mon.getMonth() + 1).padStart(2, '0')}-${String(mon.getDate()).padStart(2, '0')}`
   }
 
-  const loadData = useCallback(async () => {
-    setLoading(true)
+  const loadData = useCallback(async (showSkeleton = false) => {
+    if (showSkeleton) setLoading(true)
     const { data: { user } } = await supabase.auth.getUser()
     if (!user) return
 
@@ -148,9 +148,14 @@ export default function TodayPageInner() {
     setLoading(false)
   }, [activeDay])
 
+  // Stable refresh function that never shows skeleton — used as onUpdated callback
+  const refreshData = useCallback(() => {
+    loadData(false)
+  }, [loadData])
+
   useEffect(() => {
     setCelebrated(false)
-    loadData()
+    loadData(true)
   }, [loadData])
 
   // Check for day completion and fire confetti
@@ -168,7 +173,7 @@ export default function TodayPageInner() {
               particleCount: 120, spread: 80, origin: { y: 0.4 },
               colors: ['#6c63ff', '#ff6584', '#22c55e', '#f59e0b'],
             })
-            loadData()
+            refreshData()
           })
       }
     }
@@ -189,7 +194,7 @@ export default function TodayPageInner() {
     if (!confirm(`Delete "${ex.name}"? This won't affect past logs.`)) return
     await supabase.from('plan_exercises').delete().eq('id', ex.id)
     toast.success('Exercise deleted')
-    loadData()
+    refreshData()
   }
 
   const totalExercises = exercises.length
@@ -329,7 +334,7 @@ export default function TodayPageInner() {
                   loggedSets={sets}
                   previousSets={prev?.sets ?? []}
                   previousDate={prev?.date ?? null}
-                  onUpdated={loadData}
+                  onUpdated={refreshData}
                   onEdit={() => { setEditingExercise(ex); setShowAddModal(true) }}
                   onDelete={() => deleteExercise(ex)}
                 />
@@ -366,7 +371,7 @@ export default function TodayPageInner() {
       <AddExerciseModal
         open={showAddModal}
         onClose={() => { setShowAddModal(false); setEditingExercise(null) }}
-        onSaved={loadData}
+        onSaved={refreshData}
         dayOfWeek={activeDay}
         editExercise={editingExercise}
       />
